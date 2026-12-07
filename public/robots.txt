@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://geekbyte.kro.kr/sitemap.xml
+Sitemap: https://geekbytehq.com/sitemap.xml

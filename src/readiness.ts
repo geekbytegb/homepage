@@ -131,7 +131,7 @@ export function buildLaunchReadiness(
       id: "custom-domain-https",
       label: "공식 도메인 HTTPS",
       detail: input.secureCustomDomain
-        ? "geekbyte.kro.kr 보안 연결 확인됨"
+        ? "geekbytehq.com 보안 연결 확인됨"
         : "DNS와 GitHub Pages 인증서 설정 확인 필요",
       ready: input.secureCustomDomain,
     },

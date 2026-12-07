@@ -36,6 +36,42 @@ jobs:
       - run: npm audit --audit-level=high
       - run: npm run test:unit
       - run: npm run test:rules:emulator
+      - name: Upload verified Cloudflare assets
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v6
+        with:
+          name: cloudflare-assets
+          path: dist
+          if-no-files-found: error
+
+  deploy-cloudflare:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    environment:
+      name: cloudflare-production
+      url: https://geekbytehq.com
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v7
+        with:
+          name: cloudflare-assets
+          path: dist
+      - name: Deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo '::error::Configure the Cloudflare deployment token and account ID before publishing.'
+            exit 1
+          fi
+          npx --yes wrangler@4.171.0 deploy
 
   build-pages:
     if: github.event_name != 'pull_request'
