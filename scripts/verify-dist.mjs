@@ -43,7 +43,7 @@ if (logo.size === 0) throw new Error("Logo asset is empty");
 
 for (const [route, title] of Object.entries(pages)) {
   const routeHtml = await readFile(join("dist", route, "index.html"), "utf8");
-  const canonical = `https://geekbyte.kro.kr/${route}/`;
+  const canonical = `https://geekbytehq.com/${route}/`;
   if (!routeHtml.includes(`<title>${title}</title>`)) {
     throw new Error(`Incorrect title for /${route}/`);
   }

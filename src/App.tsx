@@ -948,8 +948,8 @@ function App() {
     const metadata = pageMetadata[page];
     const canonicalUrl =
       page === "/404"
-        ? `https://geekbyte.kro.kr${normalizedPath}`
-        : `https://geekbyte.kro.kr${page === "/" ? "/" : `${page}/`}`;
+        ? `https://geekbytehq.com${normalizedPath}`
+        : `https://geekbytehq.com${page === "/" ? "/" : `${page}/`}`;
     document.title = metadata.title;
     setMetaTag(
       'meta[name="robots"]',
@@ -1586,6 +1586,12 @@ function App() {
                     <Link className="button button-ghost" to="/about">
                       Geek Byte 알아보기 <ArrowRight size={18} />
                     </Link>
+                    <a
+                      className="button button-ghost"
+                      href="https://bumati.geekbytehq.com/"
+                    >
+                      버마티 도입 사이트 <ArrowUpRight size={18} />
+                    </a>
                   </div>
                   <div className="hero-footer">
                     <span>BUILD / LEARN / SHARE</span>
@@ -3340,7 +3346,7 @@ function AdminPanel(props: AdminProps) {
     invalidEventDeadlineCount,
     missingProductAltCount,
     secureCustomDomain:
-      window.location.hostname === "geekbyte.kro.kr" &&
+      window.location.hostname === "geekbytehq.com" &&
       window.location.protocol === "https:",
   });
   const readinessReadyCount = readinessChecks.filter(
@@ -4242,7 +4248,7 @@ function AdminPanel(props: AdminProps) {
                     type="email"
                     value={memberEmail}
                     onChange={(event) => setMemberEmail(event.target.value)}
-                    placeholder="member@geekbyte.kro.kr"
+                    placeholder="member@example.com"
                   />
                 </label>
                 <label>

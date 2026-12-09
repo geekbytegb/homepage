@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
-const origin = "https://geekbyte.kro.kr";
+const origin = "https://geekbytehq.com";
 const routes = {
   about: {
     title: "팀 소개 | Geek Byte",
