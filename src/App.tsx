@@ -1586,6 +1586,12 @@ function App() {
                     <Link className="button button-ghost" to="/about">
                       Geek Byte 알아보기 <ArrowRight size={18} />
                     </Link>
+                    <a
+                      className="button button-ghost"
+                      href="https://bumati.geekbytehq.com/"
+                    >
+                      버마티 도입 사이트 <ArrowUpRight size={18} />
+                    </a>
                   </div>
                   <div className="hero-footer">
                     <span>BUILD / LEARN / SHARE</span>
